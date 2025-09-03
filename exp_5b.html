@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Loan EMI Calculator</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background: #f9f9f9;
+      text-align: center;
+      margin-top: 40px;
+    }
+    .container {
+      width: 400px;
+      margin: auto;
+      padding: 20px;
+      border: 2px solid blue;
+      border-radius: 15px;
+      background: white;
+      text-align: left;
+    }
+    h2 {
+      color: blue;
+      text-align: center;
+    }
+    label {
+      font-weight: bold;
+      color: blue;
+    }
+    input {
+      width: 95%;
+      padding: 10px;
+      margin: 10px 0;
+      font-size: 16px;
+      border-radius: 10px;
+    }
+    button {
+      width: 100%;
+      padding: 12px;
+      background: blue;
+      color: white;
+      border: none;
+      font-size: 16px;
+      border-radius: 5px;
+      cursor: pointer;
+    }
+    .result {
+      margin-top: 20px;
+      font-size: 16px;
+      font-weight: bold;
+      color: white;
+      background: blue;
+      padding: 10px;
+      border-radius: 10px;
+    }
+  </style>
+</head>
+<body>
+  
+  <div class="container">
+    <h2>Loan EMI Calculator</h2>
+
+    <label>Loan Amount (Rs.):</label>
+    <input type="number" id="loan" placeholder="Enter Loan Amount">
+
+    <label>Annual Interest Rate (%):</label>
+    <input type="number" id="rate" placeholder="Enter Interest Rate">
+
+    <label>Tenure (Years):</label>
+    <input type="number" id="years" placeholder="Enter Tenure in Years">
+
+    <button onclick="calculateEMI()">Calculate EMI</button>
+
+    <div id="output"></div>
+  </div>
+
+  <script>
+    function calculateEMI() {
+      let P = parseFloat(document.getElementById("loan").value);
+      let annualRate = parseFloat(document.getElementById("rate").value);
+      let years = parseFloat(document.getElementById("years").value);
+
+      if (isNaN(P) || isNaN(annualRate) || isNaN(years) || P <= 0 || annualRate <= 0 || years <= 0) {
+        document.getElementById("output").innerHTML = "<p style='color:red;'>Please enter valid inputs!</p>";
+        return;
+      }
+
+      let R = annualRate / 12 / 100;  // Monthly interest rate
+      let N = years * 12;             // Tenure in months
+
+      let emi = (P * R * Math.pow(1 + R, N)) / (Math.pow(1 + R, N) - 1);
+      let totalPayment = emi * N;
+      let totalInterest = totalPayment - P;
+
+      document.getElementById("output").innerHTML = `
+        <div class="result">Loan Amount: ₹${P.toLocaleString()}</div>
+        <div class="result">Total Interest: ₹${totalInterest.toFixed(0).toLocaleString()}</div>
+        <div class="result">EMI: ₹${emi.toFixed(0).toLocaleString()}</div>
+        <div class="result">Total Repayment: ₹${totalPayment.toFixed(0).toLocaleString()}</div>
+      `;
+    }
+  </script>
+</body>
+</html>
