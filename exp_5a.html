@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Simple Calculator</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      text-align: center;
+      margin-top: 50px;
+    }
+    .container {
+      width: 450px; /* slightly wider */
+      margin: auto;
+      padding: 20px;
+      border: 1px solid #ccc;
+      border-radius: 10px;
+      background: #f9f9f9;
+    }
+    input {
+      padding: 10px;
+      margin: 10px;
+      font-size: 16px;
+    }
+    .number-input {
+      width: 180px;
+    }
+    .result-input {
+      width: 300px;   /* increased row size */
+      font-weight: bold;
+      font-size: 18px;
+    }
+    button {
+      padding: 10px 20px;
+      margin: 5px;
+      font-size: 16px;
+      border: none;
+      border-radius: 5px;
+      cursor: pointer;
+      color: white;
+    }
+    .add { background: #2196F3; }
+    .sub { background: #2196F3; }
+    .div { background: #2196F3; }
+    .mul { background: #2196F3; }
+    .clear { background: #f44336; }
+    .result-row {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      margin-top: 15px;
+      gap: 10px;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <h2>Simple Calculator</h2>
+    <input type="number" id="num1" class="number-input" placeholder="NUMBER e.g. 1337">
+    <input type="number" id="num2" class="number-input" placeholder="NUMBER e.g. 2108"><br>
+
+    <!-- All 4 operation buttons in one row -->
+    <button class="add" onclick="calculate('+')">+ Add</button>
+    <button class="sub" onclick="calculate('-')">- Subtract</button>
+    <button class="div" onclick="calculate('/')">/ Divide</button>
+    <button class="mul" onclick="calculate('*')">* Multiply</button>
+
+    <div class="result-row">
+      <input type="text" id="result" class="result-input" placeholder="Result" readonly>
+      <button class="clear" onclick="clearResult()">Clear</button>
+    </div>
+  </div>
+
+  <script>
+    function calculate(operator) {
+      let num1 = parseFloat(document.getElementById("num1").value);
+      let num2 = parseFloat(document.getElementById("num2").value);
+      let result;
+
+      if (isNaN(num1) || isNaN(num2)) {
+        result = "Invalid!";
+      } else {
+        switch (operator) {
+          case '+': result = num1 + num2; break;
+          case '-': result = num1 - num2; break;
+          case '*': result = num1 * num2; break;
+          case '/': 
+            result = num2 !== 0 ? (num1 / num2) : "Divide by 0!";
+            break;
+        }
+      }
+
+      document.getElementById("result").value = result;
+    }
+
+    function clearResult() {
+      document.getElementById("num1").value = "";
+      document.getElementById("num2").value = "";
+      document.getElementById("result").value = "";
+    }
+  </script>
+</body>
+</html>
